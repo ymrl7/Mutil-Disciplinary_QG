@@ -1,0 +1,88 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  height: 100vh;
+  width: 100vw;
+  padding: 0;
+  margin: 0;
+  position: relative;
+  overflow: hidden;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  background: #f5f5f5;
+}
+
+body::-webkit-scrollbar {
+  width: 0px;
+  background: transparent;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: url('/fig1.jpg') center center / cover no-repeat;
+  z-index: -2;
+  animation: fadeIn 1s ease-in-out;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: url('/fig2.png') center center / cover no-repeat;
+  z-index: -1;
+  opacity: 0;
+  animation: backgroundSwitch 10s infinite;
+}
+
+body.no-background::before,
+body.no-background::after {
+  display: none;
+}
+
+@keyframes backgroundSwitch {
+  0%, 50% {
+    opacity: 0;
+  }
+  55%, 60% {
+    opacity: 0.5;
+  }
+  65%, 95% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+#app {
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
+}
+
+.no-background::before,
+.no-background::after {
+  display: none;
+}
